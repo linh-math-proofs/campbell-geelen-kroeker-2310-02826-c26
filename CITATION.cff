@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in Matroids"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "We disprove Conjecture 2.6 of Campbell, Geelen, and Kroeker (Combinatorica 45 (2025), Art. 53; arXiv:2310.02826), which asked whether bounded average line-length forces bounded average plane-size in simple matroids of rank at least 6, and determine the exact structural boundary across rank, line-length threshold alpha_2 >= 2, flat rank k, Tutte connectivity, and finite-field representability. First, a general direct-sum dilution principle applied to PG(r - k, q) ⊕ U_k-1, n refutes the conjecture for every alpha_2 > 2 and every rank r >= 6 via finite-field-representable matroids, and refutes its higher-dimensional analogue for every flat rank k >= 3 and rank r >= 2k - 1. Second, truncated free extensions of rank-4 paving matroids built from Witt's Miquelian spherical 3-designs S(3, q + 1, q^3 + 1) refute the conjecture at the exact double boundary alpha_2 = 2 (every line has length 2, hence in every restriction) and Tutte 4-connectivity in every rank r >= 6; this connectivity bound is sharp because every 5-connected matroid of rank at least 6 has every plane of size 3. Third, adjoining points of F_q^m \\ F_q along a single F_q-line of PG(r - 1, q) inside PG(r - 1, q^m) yields 3-connected finite-field-representable counterexamples in every rank r >= 4 and every flat rank 3 <= k <= r - 1, attaining the maximum Tutte connectivity compatible with a line of length at least 3."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25037455"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25037455"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "simple matroids"
+  - "average line-length"
+  - "average plane-size"
+  - "Tutte connectivity"
+  - "projective geometries"
+  - "spherical 3-designs"
+references:
+  - type: article
+    title: "Average plane-size in complex-representable matroids"
+    authors:
+      - given-names: "Rutger"
+        family-names: "Campbell"
+      - given-names: "Jim"
+        family-names: "Geelen"
+      - given-names: "Matthew E."
+        family-names: "Kroeker"
+    year: 2023
+    identifiers:
+      - type: other
+        value: "arXiv:2310.02826"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2310.02826"

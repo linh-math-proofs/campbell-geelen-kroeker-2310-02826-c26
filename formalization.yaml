@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in Matroids"
+  description: "We disprove Conjecture 2.6 of Campbell, Geelen, and Kroeker (Combinatorica 45 (2025), Art. 53; arXiv:2310.02826), which asked whether bounded average line-length forces bounded average plane-size in simple matroids of rank at least 6, and determine the exact structural boundary across rank, line-length threshold alpha_2 >= 2, flat rank k, Tutte connectivity, and finite-field representability. First, a general direct-sum dilution principle applied to PG(r - k, q) ⊕ U_k-1, n refutes the conjecture for every alpha_2 > 2 and every rank r >= 6 via finite-field-representable matroids, and refutes its higher-dimensional analogue for every flat rank k >= 3 and rank r >= 2k - 1. Second, truncated free extensions of rank-4 paving matroids built from Witt's Miquelian spherical 3-designs S(3, q + 1, q^3 + 1) refute the conjecture at the exact double boundary alpha_2 = 2 (every line has length 2, hence in every restriction) and Tutte 4-connectivity in every rank r >= 6; this connectivity bound is sharp because every 5-connected matroid of rank at least 6 has every plane of size 3. Third, adjoining points of F_q^m \\ F_q along a single F_q-line of PG(r - 1, q) inside PG(r - 1, q^m) yields 3-connected finite-field-representable counterexamples in every rank r >= 4 and every flat rank 3 <= k <= r - 1, attaining the maximum Tutte connectivity compatible with a line of length at least 3."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "51E20", "05B07"]
+
+sources:
+  - title: "Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in Matroids"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Average plane-size in complex-representable matroids"
+    authors:
+      - "Rutger Campbell"
+      - "Jim Geelen"
+      - "Matthew E. Kroeker"
+    id: "arxiv:2310.02826"
+    type: "paper"
+    location: "https://arxiv.org/abs/2310.02826"
+    relationship: "background"
+    note: "Disproves Conjecture 2.6 (Section 2, p. 4; Combinatorica 45 (2025), Art. 53; restated open as Conjecture 7.7 in M. E. Kroeker's 2025 University of Waterloo PhD thesis, p. 67), together with its higher-dimensional flat-vs-flat speculation."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves ¬ Conjecture2_6 (with answer := false): it is false that for every real alpha_2 there exists real alpha_3 such that every finite simple matroid M on Fin n of rank at least 6 with avgLineLength M <= alpha_2 satisfies avgPlaneSize M <= alpha_3. Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language model Gemini 4 Neon did the heavy lifting on the proof, simplification, formalization, and prose. The archived Lean proof of ¬ Conjecture2_6 was independently verified via lake build and Comparator (--paranoid) using only standard axioms, and an exact-arithmetic Python script independently cross-checks finite instances of all three counterexample families."
+
+fidelity:
+  divergences: "The archived Lean proof proves the exact negated conjecture ¬ Conjecture2_6 directly via the rank-6 projective direct-sum family PG(3, p) ⊕ U_{2, m} (at alpha_2 = 3, with p prime and m = L_0 * p + p + 1, giving avgLineLength M <= 3 and avgPlaneSize M >= p + 2). The Research Note additionally proves in prose the general rank and higher-dimensional family PG(r - k, q) ⊕ U_{k-1, n} (all r >= 2k - 1 and all alpha_2 > 2), the doubly sharp alpha_2 = 2 and 4-connected truncated spherical 3-design family T_r(M(S(3, q + 1, q^3 + 1)) ⊕ U_{r-1, r-1}), the 3-connected finite-field-representable subfield line-extension family, and the Tutte connectivity girth barrier."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "CampbellGeelenKroeker2310"
+  statements:
+    - source: "Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in Matroids"
+      lean: "CampbellGeelenKroeker2310.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
