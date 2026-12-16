@@ -1,11 +1,19 @@
 # Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in Matroids
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25037455](https://doi.org/10.5281/zenodo.25037455)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25033797](https://doi.org/10.5281/zenodo.25033797)  
 **Source Problem:** [arXiv:2310.02826](https://arxiv.org/abs/2310.02826)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-This Lean formalization disproves Conjecture 2.6 of Campbell, Geelen, and Kroeker (Combinatorica 45 (2025), Art. 53; arXiv:2310.02826), which asked whether bounded average line-length forces bounded average plane-size in simple matroids of rank at least 6. Extending Ben Lund's rank-5 projective-geometry direct-sum construction PG(2, p) ⊕ U_{2, n} reported in that paper, the mechanically checked Lean proof constructs rank-6 simple matroid witnesses PG(3, p) ⊕ U_{2, m} (for primes p) with average line-length at most 3 and average plane-size at least p + 2, establishing ¬ Conjecture2_6 using only standard Lean axioms. The companion research note ([`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf)) proves broader analytical results in prose: (1) a general direct-sum dilution principle on PG(r - k, q) ⊕ U_{k-1, n} refuting the conjecture for every line-length threshold alpha_2 > 2 and every rank r >= 6 via finite-field-representable matroids, as well as its higher-dimensional analogue for every flat rank k >= 3 and rank r >= 2k - 1; (2) truncated free extensions of rank-4 paving matroids from Witt's Miquelian spherical 3-designs S(3, q + 1, q^3 + 1) refuting the conjecture at alpha_2 = 2 (every line has length 2, hence in every restriction) with Tutte 4-connectivity in every rank r >= 6, which is sharp because every 5-connected matroid of rank at least 6 has every plane of size 3; and (3) adjoining points of F_{q^m} \ F_q along a single F_q-line of PG(r - 1, q) inside PG(r - 1, q^m) to yield 3-connected finite-field-representable counterexamples for every alpha_2 > 2, rank r >= 4, and flat rank 3 <= k <= r - 1, attaining the maximum Tutte connectivity compatible with a line of length at least 3. Thus the companion note settles finite-field-representable refutations for every threshold alpha_2 > 2, while leaving the finite-field-representable case at alpha_2 = 2 undetermined.
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25033797)
+
+This Lean formalization disproves Conjecture 2.6 of Campbell, Geelen, and Kroeker (Combinatorica 45 (2025), Art. 53; arXiv:2310.02826), which asked whether bounded average line-length forces bounded average plane-size in simple matroids of rank at least 6. Extending Ben Lund's rank-5 projective-geometry direct-sum construction PG(2, p) ⊕ U_{2, n} reported in that paper, the mechanically checked Lean proof constructs rank-6 simple matroid witnesses PG(3, p) ⊕ U_{2, m} (for primes p) with average line-length at most 3 and average plane-size at least p + 2, establishing ¬ Conjecture2_6 using only standard Lean axioms. The companion research note (RESEARCH_NOTE.pdf) proves broader analytical results in prose: (1) a general direct-sum dilution principle on PG(r - k, q) ⊕ U_{k-1, n} refuting the conjecture for every line-length threshold alpha_2 > 2 and every rank r >= 6 via finite-field-representable matroids, as well as its higher-dimensional analogue for every flat rank k >= 3 and rank r >= 2k - 1; (2) truncated free extensions of rank-4 paving matroids from Witt's Miquelian spherical 3-designs S(3, q + 1, q^3 + 1) refuting the conjecture at alpha_2 = 2 (every line has length 2, hence in every restriction) with Tutte 4-connectivity in every rank r >= 6, which is sharp because every 5-connected matroid of rank at least 6 has every plane of size 3; and (3) adjoining points of F_{q^m} \ F_q along a single F_q-line of PG(r - 1, q) inside PG(r - 1, q^m) to yield 3-connected finite-field-representable counterexamples for every alpha_2 > 2, rank r >= 4, and flat rank 3 <= k <= r - 1, attaining the maximum Tutte connectivity compatible with a line of length at least 3. Thus the companion note settles finite-field-representable refutations for every threshold alpha_2 > 2, while leaving the finite-field-representable case at alpha_2 = 2 undetermined.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
@@ -111,7 +119,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in Matroids},
   year         = {2026},
-  doi          = {10.5281/zenodo.25037455},
-  url          = {https://doi.org/10.5281/zenodo.25037455}
+  doi          = {10.5281/zenodo.25033797},
+  url          = {https://doi.org/10.5281/zenodo.25033797}
 }
 ```
